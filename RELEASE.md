@@ -1,3 +1,11 @@
+# Release 1.3.0
+
+Built December 12, 2026 with `questionpunk-mcp/platforms/build-packages.mjs --version 1.3.0` from the QuestionPunk repository. The plugin still bundles only the guest draft server. Connect your QuestionPunk account separately.
+
+- Plan website tests from a change, run AI walkthroughs on a public preview on request and compare the exact runs by ID. AI walkthroughs consume credits. Tests for real participants publish a link on request.
+- Set voice interview durations in milliseconds, verify the saved settings and report the returned cost estimate.
+- Open study export links in a signed-in browser.
+
 # Release 1.2.0
 
 Built on November 13, 2026 with `questionpunk-mcp/platforms/build-packages.mjs --version 1.2.0 --skills ai-interview,analyze-results,create-quiz,create-study,group-forms,import-survey,manage-study,review-study` from the QuestionPunk repository's feature branch (PR in that repository). Same servers as 1.1.4.

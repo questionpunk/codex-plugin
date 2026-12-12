@@ -1,6 +1,6 @@
 # QuestionPunk for Codex
 
-Create saved survey drafts, refine questions, review studies, and analyze authorized research results from Codex. This repository contains the public QuestionPunk plugin and a Codex marketplace catalog.
+Plan usability tasks from your diff, test public previews, create surveys and analyze responses from Codex. This repository contains the public QuestionPunk plugin and a Codex marketplace catalog.
 
 ## Install
 
@@ -24,12 +24,14 @@ codex mcp login questionpunk
 
 Sign in with your own QuestionPunk account in the browser and review the requested permissions, then start a new chat. Never paste an access token or password into a chat.
 
-The account server is added this way rather than bundled in the plugin. Codex shows the model only part of a plugin server's tools, and with QuestionPunk's 70 tools a bundled server lost the account, survey and template tools (Codex CLI 0.169, November 2026). The same server added with `codex mcp add` shows all of them. Versions 1.1.0 to 1.1.3 of this plugin bundled it as `questionpunk-cloud`; after upgrading you can sign out of that one with `codex mcp logout questionpunk-cloud`.
+The account server is added this way rather than bundled in the plugin. In Codex CLI 0.169 the bundled server lost access to account, survey and template tools. Adding it with `codex mcp add` exposed the full catalog. Versions 1.1.0 to 1.1.3 of this plugin bundled it as `questionpunk-cloud`; after upgrading you can sign out of that one with `codex mcp logout questionpunk-cloud`.
 
 This package contains no credentials, account identifiers, executable hooks, or local server processes. Each user connects their own account; installing the files alone does not authenticate a connection.
 
 ## Try it
 
+- “Read this diff and propose three usability tasks. Show me success criteria. Do not run them yet.”
+- “Compare this public preview to the last run. Use the same tasks and AI personas. Keep it unpublished.” AI walkthroughs use QuestionPunk credits. Use test data and a public URL that works without sign-in.
 - "Make a short survey for the parents at our daycare about the new pickup schedule." (works before you sign in)
 - "Create an unpublished draft called Onboarding feedback with three neutral questions."
 - "Review my draft for unclear wording and confusing branching."
@@ -38,7 +40,7 @@ This package contains no credentials, account identifiers, executable hooks, or 
 - "Make a 10-question trivia quiz about the solar system for my class."
 - "Set up voice interviews with customers who cancelled last month."
 
-The plugin includes eight skills: `create-study`, `manage-study`, `review-study` and `analyze-results`; `ai-interview` (an AI interviewer by text or voice); `group-forms` (potluck, RSVP, sign-up sheet, find-a-time poll); `create-quiz` (scored and friend quizzes); and `import-survey` (an existing questionnaire or form link, wording kept). It discovers the current tools and uses saved study IDs and versions rather than assuming a tool prefix or inventing schemas. Draft creation does not authorize publication, sending invitations, purchasing recruitment, or generating respondent answers.
+The plugin includes nine skills: `create-study`, `manage-study`, `review-study` and `analyze-results`; `ai-interview` (an AI interviewer by text or voice); `group-forms` (potluck, RSVP, sign-up sheet, find-a-time poll); `create-quiz` (scored and friend quizzes); `import-survey` (an existing questionnaire or form link, wording kept) and `test-build` (website usability tests). It discovers the current tools and uses saved study IDs and versions rather than assuming a tool prefix or inventing schemas. Draft creation does not authorize publication, sending invitations, purchasing recruitment, or generating respondent answers.
 
 ## Permissions and support
 
@@ -60,6 +62,6 @@ npm run lint
 npm run build
 ```
 
-The checks require Node.js and validate paths, the credential-free sign-in-free server, all eight skills, and public release metadata. Formatting uses a pinned Prettier version. No install scripts or runtime dependencies are included.
+The checks require Node.js and validate paths, the credential-free sign-in-free server, all nine skills, and public release metadata. Formatting uses a pinned Prettier version. No install scripts or runtime dependencies are included.
 
 See [RELEASE.md](RELEASE.md) for source provenance and verified release evidence. The plugin is MIT licensed (see [LICENSE](LICENSE)). Report security issues as described in [SECURITY.md](SECURITY.md).

@@ -28,7 +28,7 @@ assert.equal(
   "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 );
 assert.equal(manifest.name, entry.name);
-assert.equal(manifest.version, "1.2.0");
+assert.equal(manifest.version, (await json("package.json")).version);
 assert.equal(
   manifest.repository,
   "https://github.com/questionpunk/codex-plugin",
@@ -71,6 +71,7 @@ const expectedSkills = [
   "import-survey",
   "manage-study",
   "review-study",
+  "test-build",
 ];
 assert.deepEqual(
   (await readdir(resolve(plugin, "skills"))).sort(),
@@ -103,5 +104,5 @@ async function inspect(directory) {
 }
 await inspect(plugin);
 console.log(
-  "PASS: portable manifest, repository catalog, eight skills, assets and the credential-free sign-in-free MCP server",
+  "PASS: portable manifest, repository catalog, nine skills, assets and the credential-free sign-in-free MCP server",
 );
