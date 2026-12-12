@@ -10,15 +10,26 @@ Start with the decision the team needs to make. Use the supplied change, diff or
 ## Choose the smallest useful test
 
 - **Plan only.** If the user wants a plan, or rules out both a paid run and publication, write the plan in chat and stop. No connection or tool call is needed. There is no draft-only audience for `usability_test_create_from_url`. If the user has not chosen who should try it, show the plan and ask whether they want AI personas, a live participant link, or just the plan.
-- **AI walkthrough.** Only when requested. Before starting, explain that it uses QuestionPunk credits and state the number of personas and tasks if known. Use `audience: "synthetic"`. The survey remains a draft. If a cost ceiling or prior quote is required and cannot be verified, stop at the plan.
+- **AI walkthrough.** Only when requested. Before starting, explain that it uses QuestionPunk credits and state the number of personas and tasks if known. Use `audience: "synthetic"`. The survey remains a draft. If a cost ceiling or prior quote is required and cannot be verified, stop at the plan. A paid walkthrough starts immediately, so always send explicit `tasks` for a named action or feature. A `goal` alone lets the site decide what gets tested.
 - **Real participants.** Only on an explicit request to publish or get a live link for people. Use `audience: "real"`. This immediately publishes a voice-moderated screen-sharing test. It does not recruit anyone. Use `"both"` only when both publication and a paid AI run are authorized. Keep `videoAnalysis` off unless requested.
 
 ## Design tasks people can actually try
 
-For a change to an invite flow, a good task is “You want a colleague to work on this dashboard with you. Find where you would invite them.” Success is seeing a form for the colleague's address. Avoid naming a menu, pointing to a control or prescribing a path.
+When the user asks AI testers to try a specific action, that action is the task even if they never use the word “task”. For “try inviting a teammate”, send this in `usability_test_create_from_url` alongside the public URL and audience.
 
-1. For a plan or a supplied change, write one to five short `scenario` entries, each with observable `successCriteria`. End before sending messages, paying, signing in, creating accounts or entering personal information. Include `doneWhenPath` only for a known success path on the same site. Show the tasks before starting when the user has not seen them.
-2. A run needs a public HTTP(S) URL that works without sign-in. If it is localhost, private, protected or includes secrets, ask for a safe public demo with test data. Never weaken access controls. If only a site and goal were supplied for a requested run, omit `tasks` and send `goal` so QuestionPunk can draft them. Report the returned tasks and what `siteRead` could actually inspect. If the site was unreadable, label the tasks as goal-based.
+```json
+{
+  "tasks": [
+    {
+      "scenario": "You want a colleague to work with you. Find where you would invite them. Stop before entering an address or sending anything.",
+      "successCriteria": "A form for the colleague’s email address is visible."
+    }
+  ]
+}
+```
+
+1. For a plan or a supplied change, write one to five short `scenario` entries, each with observable `successCriteria`. Describe the goal without giving away a menu name or a sequence of clicks. End before sending messages, paying, signing in, creating accounts or entering personal information. Include `doneWhenPath` only for a known success path on the same site. Show the tasks before starting when the user has not seen them.
+2. A run needs a public HTTP(S) URL that works without sign-in. If it is localhost, private, protected or includes secrets, ask for a safe public demo with test data. Never weaken access controls. Only use automatic drafting when the user wants exploratory tasks or gives a site and a broad research question, such as whether shoppers understand a returns policy. In that case omit `tasks` and send `goal`. Report the returned tasks and what `siteRead` could actually inspect. If the site was unreadable, label the tasks as goal-based.
 3. Discover the QuestionPunk tools, including deferred ones. If disconnected, in Codex, run `codex mcp add questionpunk --url https://app.questionpunk.com/api/v1`, then `codex mcp login questionpunk`, and start a new chat; on another host, use its connector settings. Confirm the account with `user_get`. A missing tool or permission is a reason to explain what is unavailable and preserve the plan. For a scope error follow the connection's grant request. Never ask for secrets.
 
 ## Run once and follow the right results
