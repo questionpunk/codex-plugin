@@ -1,3 +1,11 @@
+# Release 1.3.4
+
+Built December 30, 2026 with `questionpunk-mcp/platforms/build-packages.mjs --version 1.3.4` from the QuestionPunk repository. Same servers as 1.3.0.
+
+- Change who sees a question on a published study, also after people have answered it. The first call says what the new logic does and saves nothing.
+- Close or archive a study, and set its closing date, response limit, link and quotas.
+- Save a version of a study, compare two versions and go back to one.
+
 # Release 1.3.3
 
 Built December 30, 2026 with `questionpunk-mcp/platforms/build-packages.mjs --version 1.3.3` from the QuestionPunk repository. Same servers as 1.3.0.
