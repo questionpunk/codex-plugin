@@ -1,3 +1,12 @@
+# Release 1.3.3
+
+Built December 30, 2026 with `questionpunk-mcp/platforms/build-packages.mjs --version 1.3.3` from the QuestionPunk repository. Same servers as 1.3.0.
+
+- A published study is edited in place and keeps its link. The skills say so, so an assistant doesn't rebuild a live survey to change a question.
+- Exports can be a Stata file as well as Excel, CSV or SPSS.
+- Imported branching uses skip logic to jump to a question or section, and display logic to show or hide one question.
+- A new language can start as an untranslated copy of the main one.
+
 # Release 1.3.0
 
 Built December 12, 2026 with `questionpunk-mcp/platforms/build-packages.mjs --version 1.3.0` from the QuestionPunk repository. The plugin still bundles only the guest draft server. Connect your QuestionPunk account separately.
