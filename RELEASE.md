@@ -1,3 +1,11 @@
+# Release 1.3.5
+
+Built December 30, 2026 with `questionpunk-mcp/platforms/build-packages.mjs --version 1.3.5` from the QuestionPunk repository. Same servers as 1.3.0.
+
+- Change where an answer leads in one step, on a draft or a published study: all the branches of a question or section are checked and saved together, or nothing is.
+- Set up the branching of an imported survey the same way.
+- Read your scorecards, and answers coded in Coding Studio, when analyzing results.
+
 # Release 1.3.4
 
 Built December 30, 2026 with `questionpunk-mcp/platforms/build-packages.mjs --version 1.3.4` from the QuestionPunk repository. Same servers as 1.3.0.
