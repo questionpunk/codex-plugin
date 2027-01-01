@@ -1,6 +1,6 @@
 ---
 name: import-survey
-description: Bring an existing questionnaire into QuestionPunk with its wording kept - pasted questions, a document, or a public Google Forms, Typeform, Microsoft Forms, SurveyMonkey or Qualtrics link. Use for move my Google Form to QuestionPunk, import this questionnaire, or copy this survey as it is. Not for writing a new survey from a brief.
+description: Bring an existing questionnaire into QuestionPunk with its wording kept - pasted questions, a document, or a public Google Forms, Typeform, Microsoft Forms, Jotform, SurveyMonkey or Qualtrics link. Use for move my Google Form to QuestionPunk, import this questionnaire, or copy this survey as it is. Not for writing a new survey from a brief.
 ---
 
 # Import an existing questionnaire
@@ -11,11 +11,11 @@ Use the connected QuestionPunk tools. Host prefixes vary; resolve each tool by i
 
 ## From a form link
 
-QuestionPunk reads public Google Forms, Typeform, Microsoft Forms, SurveyMonkey and Qualtrics links itself. Give the user this link, with the form's address percent-encoded after `#brief=`:
+QuestionPunk reads public Google Forms, Typeform, Microsoft Forms, Jotform, SurveyMonkey and Qualtrics links itself. Give the user this link, with the form's address percent-encoded after `#brief=`:
 
 `https://app.questionpunk.com/?start=brief#brief=<form link>`
 
-It opens QuestionPunk and builds the form's questions as a draft, signed in or not (a guest saves it to an account there). Use it whether or not QuestionPunk is connected here. It works only for a link the respondents use: not an `/edit` link, a `forms.gle` short link or a form limited to an organization; ask for the public link in those cases, or for the questions pasted in. Put nothing else in the link. Branching and quiz answer keys are not carried over; say so.
+It opens QuestionPunk and builds the form's questions as a draft, signed in or not (a guest saves it to an account there). Use it whether or not QuestionPunk is connected here. It works only for a link the respondents use: not an `/edit` link, a `forms.gle` short link or a form limited to an organization; ask for the public link in those cases, or for the questions pasted in. Put nothing else in the link. Jumps between questions, quiz answer keys, calculations and payment setup are not carried over; say so. A Jotform's show and hide rules are, and the builder lists the ones it had to leave out.
 
 If the user wants the import saved through this chat instead, and you can read the form's questions yourself, follow the steps below with them.
 
