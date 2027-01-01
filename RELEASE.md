@@ -1,3 +1,11 @@
+# Release 1.3.6
+
+Built December 31, 2026 with `questionpunk-mcp/platforms/build-packages.mjs --version 1.3.6` from the QuestionPunk repository. Same servers as 1.3.0.
+
+- Import a survey from a public Jotform link, with its show and hide rules. The builder lists what it had to leave out.
+- See which question people quit at, and whether phones or a traffic source finish less often, when analyzing results.
+- Review a survey that lives in Jotform.
+
 # Release 1.3.5
 
 Built December 30, 2026 with `questionpunk-mcp/platforms/build-packages.mjs --version 1.3.5` from the QuestionPunk repository. Same servers as 1.3.0.
